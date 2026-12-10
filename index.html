@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Mijn Web-OS</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --bar-height: 52px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+
+    /* Hoofdscherm (Desktop / Launcher) */
+    #desktop {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 24px;
+    }
+
+    .os-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .os-clock {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    .os-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Tegelgrid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 16px;
+      flex: 1;
+      align-content: start;
+    }
+
+    @media (min-width: 768px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .tile {
+      background: var(--surface);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 140px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tile:active {
+      transform: scale(0.96);
+      background: var(--surface-hover);
+    }
+
+    .tile-icon {
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+      line-height: 1;
+    }
+
+    .tile-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .tile-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* App Venster (Fullscreen container) */
+    #app-window {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      z-index: 100;
+    }
+
+    #app-window.active {
+      display: flex;
+    }
+
+    #app-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #ffffff;
+    }
+
+    /* OS Taakbalk onderaan */
+    #taskbar {
+      height: var(--bar-height);
+      background: #020617;
+      border-top: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 10px;
+    }
+
+    .bar-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bar-btn:active {
+      background: var(--surface-hover);
+    }
+
+    .bar-btn.home {
+      background: var(--accent);
+      color: #020617;
+    }
+
+    #active-app-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Startscherm -->
+  <div id="desktop">
+    <header>
+      <div>
+        <div class="os-title">L. Wagt OS</div>
+        <div class="os-date" id="date-display">Laden...</div>
+      </div>
+      <div class="os-clock" id="clock-display">00:00</div>
+    </header>
+
+    <div class="grid" id="app-grid"></div>
+  </div>
+
+  <!-- Actieve App Weergave -->
+  <div id="app-window">
+    <iframe id="app-frame" src="about:blank" allow="geolocation; camera; microphone; clipboard-read; clipboard-write"></iframe>
+    <div id="taskbar">
+      <button class="bar-btn home" onclick="closeApp()">⊞ Start</button>
+      <span id="active-app-label">App naam</span>
+      <div style="display:flex; gap:8px;">
+        <button class="bar-btn" onclick="reloadApp()">↻</button>
+        <button class="bar-btn" onclick="openExternal()">↗</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Vul hier de gegevens en URL's van je 7 bestaande PWA's in
+    const APPS = [
+      { name: "PWA 1", sub: "Omschrijving", icon: "💧", color: "#0284c7", url: "https://jouw-url-1.nl" },
+      { name: "PWA 2", sub: "Omschrijving", icon: "🚗", color: "#16a34a", url: "https://jouw-url-2.nl" },
+      { name: "PWA 3", sub: "Omschrijving", icon: "📊", color: "#d97706", url: "https://jouw-url-3.nl" },
+      { name: "PWA 4", sub: "Omschrijving", icon: "📅", color: "#7c3aed", url: "https://jouw-url-4.nl" },
+      { name: "PWA 5", sub: "Omschrijving", icon: "📝", color: "#db2777", url: "https://jouw-url-5.nl" },
+      { name: "PWA 6", sub: "Omschrijving", icon: "📷", color: "#0d9488", url: "https://jouw-url-6.nl" },
+      { name: "PWA 7", sub: "Omschrijving", icon: "⚙️", color: "#475569", url: "https://jouw-url-7.nl" }
+    ];
+
+    let currentUrl = "";
+
+    const grid = document.getElementById("app-grid");
+    const appWindow = document.getElementById("app-window");
+    const appFrame = document.getElementById("app-frame");
+    const activeLabel = document.getElementById("active-app-label");
+
+    // Tegels opbouwen
+    APPS.forEach(app => {
+      const tile = document.createElement("div");
+      tile.className = "tile";
+      tile.style.borderColor = app.color + "55";
+      tile.innerHTML = `
+        <div class="tile-icon">${app.icon}</div>
+        <div class="tile-name">${app.name}</div>
+        <div class="tile-sub">${app.sub}</div>
+      `;
+      tile.onclick = () => openApp(app);
+      grid.appendChild(tile);
+    });
+
+    function openApp(app) {
+      currentUrl = app.url;
+      activeLabel.textContent = app.name;
+      appFrame.src = app.url;
+      appWindow.classList.add("active");
+    }
+
+    function closeApp() {
+      appWindow.classList.remove("active");
+      appFrame.src = "about:blank";
+      currentUrl = "";
+    }
+
+    function reloadApp() {
+      if (currentUrl) {
+        appFrame.src = currentUrl;
+      }
+    }
+
+    function openExternal() {
+      if (currentUrl) {
+        window.open(currentUrl, "_blank");
+      }
+    }
+
+    // Klok en datum bijwerken
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock-display").textContent =
+        now.toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("date-display").textContent =
+        now.toLocaleDateString("nl-NL", { weekday: "long", day: "numeric", month: "long" });
+    }
+    updateClock();
+    setInterval(updateClock, 10000);
+
+    // Service Worker registreren
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
