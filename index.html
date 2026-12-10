@@ -17,7 +17,9 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --bar-height: 52px;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --bar-height: 54px;
     }
 
     * {
@@ -25,7 +27,6 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
     }
 
     html, body {
@@ -51,9 +52,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 20px;
+      padding-bottom: 18px;
       border-bottom: 1px solid #334155;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
+      gap: 12px;
     }
 
     .os-title {
@@ -62,16 +64,42 @@
       letter-spacing: 0.5px;
     }
 
+    .os-date {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
     .os-clock {
-      font-size: 1.2rem;
-      font-weight: 600;
+      font-size: 1.25rem;
+      font-weight: 700;
       color: var(--accent);
       text-align: right;
     }
 
-    .os-date {
-      font-size: 0.85rem;
-      color: var(--muted);
+    .settings-trigger {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settings-trigger:active {
+      background: var(--surface-hover);
+      transform: scale(0.97);
     }
 
     /* Tegelgrid */
@@ -81,6 +109,7 @@
       gap: 16px;
       flex: 1;
       align-content: start;
+      padding-bottom: 20px;
     }
 
     @media (min-width: 768px) {
@@ -92,22 +121,28 @@
 
     .tile {
       background: var(--surface);
-      border: 2px solid transparent;
-      border-radius: 16px;
+      border: 2px solid #334155;
+      border-radius: 18px;
       padding: 20px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      min-height: 140px;
+      min-height: 145px;
       cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease;
+      user-select: none;
     }
 
     .tile:active {
       transform: scale(0.96);
       background: var(--surface-hover);
+    }
+
+    .tile.unconfigured {
+      opacity: 0.72;
+      border-style: dashed;
     }
 
     .tile-icon {
@@ -118,12 +153,12 @@
 
     .tile-name {
       font-size: 1.1rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text);
     }
 
     .tile-sub {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
       margin-top: 4px;
     }
@@ -168,7 +203,7 @@
       color: var(--text);
       border: none;
       border-radius: 10px;
-      padding: 8px 16px;
+      padding: 9px 16px;
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
@@ -194,6 +229,171 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
+    /* Instellingen Scherm */
+    #settings-modal {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      display: none;
+      flex-direction: column;
+      z-index: 200;
+    }
+
+    #settings-modal.active {
+      display: flex;
+    }
+
+    .settings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      background: #020617;
+      border-bottom: 1px solid #334155;
+      gap: 10px;
+    }
+
+    .settings-header h2 {
+      font-size: 1.25rem;
+    }
+
+    .settings-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .os-name-box {
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .app-config-card {
+      background: var(--surface);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+    }
+
+    .row-sub-color {
+      display: grid;
+      grid-template-columns: 1fr 64px;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="url"] {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 44px;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      background: #0f172a;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .settings-footer {
+      padding: 14px 20px;
+      background: #020617;
+      border-top: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-save {
+      background: var(--success);
+      color: #020617;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .btn-cancel {
+      background: var(--surface);
+      color: var(--text);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-small {
+      background: #0f172a;
+      color: var(--muted);
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .backup-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
@@ -202,10 +402,13 @@
   <div id="desktop">
     <header>
       <div>
-        <div class="os-title">L. Wagt OS</div>
+        <div class="os-title" id="os-title-display">L. Wagt OS</div>
         <div class="os-date" id="date-display">Laden...</div>
       </div>
-      <div class="os-clock" id="clock-display">00:00</div>
+      <div class="header-right">
+        <div class="os-clock" id="clock-display">00:00</div>
+        <button class="settings-trigger" onclick="openSettings()">⚙️ Instellingen</button>
+      </div>
     </header>
 
     <div class="grid" id="app-grid"></div>
@@ -218,61 +421,123 @@
       <button class="bar-btn home" onclick="closeApp()">⊞ Start</button>
       <span id="active-app-label">App naam</span>
       <div style="display:flex; gap:8px;">
-        <button class="bar-btn" onclick="reloadApp()">↻</button>
-        <button class="bar-btn" onclick="openExternal()">↗</button>
+        <button class="bar-btn" onclick="reloadApp()" title="Verversen">↻</button>
+        <button class="bar-btn" onclick="openExternal()" title="Open in browser">↗</button>
       </div>
     </div>
   </div>
 
-  <script>
-    // Vul hier de gegevens en URL's van je 7 bestaande PWA's in
-    const APPS = [
-      { name: "PWA 1", sub: "Omschrijving", icon: "💧", color: "#0284c7", url: "https://jouw-url-1.nl" },
-      { name: "PWA 2", sub: "Omschrijving", icon: "🚗", color: "#16a34a", url: "https://jouw-url-2.nl" },
-      { name: "PWA 3", sub: "Omschrijving", icon: "📊", color: "#d97706", url: "https://jouw-url-3.nl" },
-      { name: "PWA 4", sub: "Omschrijving", icon: "📅", color: "#7c3aed", url: "https://jouw-url-4.nl" },
-      { name: "PWA 5", sub: "Omschrijving", icon: "📝", color: "#db2777", url: "https://jouw-url-5.nl" },
-      { name: "PWA 6", sub: "Omschrijving", icon: "📷", color: "#0d9488", url: "https://jouw-url-6.nl" },
-      { name: "PWA 7", sub: "Omschrijving", icon: "⚙️", color: "#475569", url: "https://jouw-url-7.nl" }
-    ];
+  <!-- Instellingen Scherm -->
+  <div id="settings-modal">
+    <div class="settings-header">
+      <h2>⚙️ OS & PWA Instellingen</h2>
+      <button class="btn-small" onclick="addNewSlot()">+ Tegel toevoegen</button>
+    </div>
 
+    <div class="settings-body" id="settings-body">
+      <div class="os-name-box">
+        <label for="os-name-input">Naam van je Web-OS</label>
+        <input type="text" id="os-name-input" placeholder="L. Wagt OS">
+      </div>
+
+      <div id="apps-form-list" style="display:flex; flex-direction:column; gap:14px;"></div>
+
+      <div class="os-name-box">
+        <label>Reservekopie op je apparaat</label>
+        <div class="backup-bar">
+          <button class="btn-small" onclick="exportBackup()">⬇️ Instellingen kopiëren (JSON)</button>
+          <button class="btn-small" onclick="importBackup()">⬆️ Instellingen plakken</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-footer">
+      <button class="btn-cancel" onclick="closeSettings()">Annuleren</button>
+      <button class="btn-save" onclick="saveSettings()">💾 Opslaan</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "wagt_os_config_v2";
+
+    const DEFAULT_CONFIG = {
+      osName: "L. Wagt OS",
+      apps: [
+        { name: "PWA 1", sub: "Tik op Instellingen om in te vullen", icon: "💧", color: "#0284c7", url: "" },
+        { name: "PWA 2", sub: "Tik op Instellingen om in te vullen", icon: "🚗", color: "#16a34a", url: "" },
+        { name: "PWA 3", sub: "Tik op Instellingen om in te vullen", icon: "📊", color: "#d97706", url: "" },
+        { name: "PWA 4", sub: "Tik op Instellingen om in te vullen", icon: "📅", color: "#7c3aed", url: "" },
+        { name: "PWA 5", sub: "Tik op Instellingen om in te vullen", icon: "📝", color: "#db2777", url: "" },
+        { name: "PWA 6", sub: "Tik op Instellingen om in te vullen", icon: "📷", color: "#0d9488", url: "" },
+        { name: "PWA 7", sub: "Tik op Instellingen om in te vullen", icon: "⚙️", color: "#38bdf8", url: "" }
+      ]
+    };
+
+    let config = loadConfig();
+    let draftApps = [];
     let currentUrl = "";
 
-    const grid = document.getElementById("app-grid");
-    const appWindow = document.getElementById("app-window");
-    const appFrame = document.getElementById("app-frame");
-    const activeLabel = document.getElementById("active-app-label");
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.apps)) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    }
 
-    // Tegels opbouwen
-    APPS.forEach(app => {
-      const tile = document.createElement("div");
-      tile.className = "tile";
-      tile.style.borderColor = app.color + "55";
-      tile.innerHTML = `
-        <div class="tile-icon">${app.icon}</div>
-        <div class="tile-name">${app.name}</div>
-        <div class="tile-sub">${app.sub}</div>
-      `;
-      tile.onclick = () => openApp(app);
-      grid.appendChild(tile);
-    });
+    function renderDesktop() {
+      document.getElementById("os-title-display").textContent = config.osName || "L. Wagt OS";
+      document.title = config.osName || "L. Wagt OS";
+
+      const grid = document.getElementById("app-grid");
+      grid.innerHTML = "";
+
+      config.apps.forEach((app, idx) => {
+        const hasUrl = app.url && app.url.trim() !== "";
+        const tile = document.createElement("div");
+        tile.className = "tile" + (hasUrl ? "" : " unconfigured");
+        tile.style.borderColor = (app.color || "#38bdf8") + "88";
+        tile.innerHTML = `
+          <div class="tile-icon">${escapeHtml(app.icon || "📱")}</div>
+          <div class="tile-name">${escapeHtml(app.name || "App " + (idx + 1))}</div>
+          <div class="tile-sub">${escapeHtml(hasUrl ? (app.sub || "") : "Nog geen link ingesteld")}</div>
+        `;
+        tile.onclick = () => {
+          if (!hasUrl) {
+            openSettings();
+          } else {
+            openApp(app);
+          }
+        };
+        grid.appendChild(tile);
+      });
+    }
 
     function openApp(app) {
-      currentUrl = app.url;
-      activeLabel.textContent = app.name;
-      appFrame.src = app.url;
-      appWindow.classList.add("active");
+      let target = app.url.trim();
+      if (!/^https?:\/\//i.test(target)) {
+        target = "https://" + target;
+      }
+      currentUrl = target;
+      document.getElementById("active-app-label").textContent = app.name;
+      document.getElementById("app-frame").src = target;
+      document.getElementById("app-window").classList.add("active");
     }
 
     function closeApp() {
-      appWindow.classList.remove("active");
-      appFrame.src = "about:blank";
+      document.getElementById("app-window").classList.remove("active");
+      document.getElementById("app-frame").src = "about:blank";
       currentUrl = "";
     }
 
     function reloadApp() {
       if (currentUrl) {
-        appFrame.src = currentUrl;
+        document.getElementById("app-frame").src = currentUrl;
       }
     }
 
@@ -280,6 +545,134 @@
       if (currentUrl) {
         window.open(currentUrl, "_blank");
       }
+    }
+
+    /* Instellingen Logica */
+    function openSettings() {
+      document.getElementById("os-name-input").value = config.osName || "L. Wagt OS";
+      draftApps = JSON.parse(JSON.stringify(config.apps));
+      renderSettingsForm();
+      document.getElementById("settings-modal").classList.add("active");
+    }
+
+    function closeSettings() {
+      document.getElementById("settings-modal").classList.remove("active");
+    }
+
+    function renderSettingsForm() {
+      const list = document.getElementById("apps-form-list");
+      list.innerHTML = "";
+
+      draftApps.forEach((app, index) => {
+        const card = document.createElement("div");
+        card.className = "app-config-card";
+        card.innerHTML = `
+          <div class="card-top">
+            <span>Tegel ${index + 1}</span>
+            ${draftApps.length > 1 ? `<button class="btn-small" onclick="removeSlot(${index})">Verwijder</button>` : ""}
+          </div>
+          <div class="row-2">
+            <div>
+              <label>Icoon</label>
+              <input type="text" value="${escapeAttr(app.icon || "📱")}" oninput="draftApps[${index}].icon = this.value">
+            </div>
+            <div>
+              <label>Naam van de PWA</label>
+              <input type="text" placeholder="Bijv. Vocht Monitor" value="${escapeAttr(app.name || "")}" oninput="draftApps[${index}].name = this.value">
+            </div>
+          </div>
+          <div class="row-sub-color">
+            <div>
+              <label>Korte omschrijving (optioneel)</label>
+              <input type="text" placeholder="Bijv. Dagelijkse inname" value="${escapeAttr(app.sub || "")}" oninput="draftApps[${index}].sub = this.value">
+            </div>
+            <div>
+              <label>Kleur</label>
+              <input type="color" value="${escapeAttr(app.color || "#38bdf8")}" oninput="draftApps[${index}].color = this.value">
+            </div>
+          </div>
+          <div>
+            <label>Link (URL) van de PWA</label>
+            <input type="url" placeholder="https://..." value="${escapeAttr(app.url || "")}" oninput="draftApps[${index}].url = this.value">
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function addNewSlot() {
+      draftApps.push({ name: "Nieuwe PWA", sub: "", icon: "📱", color: "#38bdf8", url: "" });
+      renderSettingsForm();
+      const body = document.getElementById("settings-body");
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function removeSlot(index) {
+      draftApps.splice(index, 1);
+      renderSettingsForm();
+    }
+
+    function saveSettings() {
+      const newOsName = document.getElementById("os-name-input").value.trim() || "L. Wagt OS";
+      config = {
+        osName: newOsName,
+        apps: draftApps.map((a, i) => ({
+          name: (a.name || "").trim() || ("PWA " + (i + 1)),
+          sub: (a.sub || "").trim(),
+          icon: (a.icon || "").trim() || "📱",
+          color: a.color || "#38bdf8",
+          url: (a.url || "").trim()
+        }))
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      renderDesktop();
+      closeSettings();
+    }
+
+    function exportBackup() {
+      const data = JSON.stringify(config);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(data).then(() => {
+          alert("Instellingen zijn naar het klembord gekopieerd!");
+        }).catch(() => {
+          prompt("Kopieer deze tekst als reservekopie:", data);
+        });
+      } else {
+        prompt("Kopieer deze tekst als reservekopie:", data);
+      }
+    }
+
+    function importBackup() {
+      const pasted = prompt("Plak hier de gekopieerde instellingen-tekst:");
+      if (!pasted) return;
+      try {
+        const parsed = JSON.parse(pasted);
+        if (parsed && Array.isArray(parsed.apps)) {
+          config = parsed;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+          document.getElementById("os-name-input").value = config.osName || "L. Wagt OS";
+          draftApps = JSON.parse(JSON.stringify(config.apps));
+          renderSettingsForm();
+          renderDesktop();
+          alert("Instellingen hersteld!");
+        } else {
+          alert("Ongeldige gegevens.");
+        }
+      } catch (e) {
+        alert("Kon tekst niet lezen.");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, "&quot;");
     }
 
     // Klok en datum bijwerken
@@ -292,6 +685,9 @@
     }
     updateClock();
     setInterval(updateClock, 10000);
+
+    // Eerste weergave
+    renderDesktop();
 
     // Service Worker registreren
     if ("serviceWorker" in navigator) {

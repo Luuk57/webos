@@ -1,14 +1,14 @@
-L. Wagt OS - Web-OS Launcher PWA
-================================
+L. Wagt OS (v2 met ingebouwd Instellingen-scherm)
+==================================================
 
 Inhoud van deze ZIP:
-- index.html     : Het Web-OS startscherm met tegelgrid, klok en fullscreen app-venster
+- index.html     : Web-OS met tegelgrid, fullscreen app-venster en ingebouwd Instellingen-scherm
 - manifest.json  : PWA configuratie met "display": "fullscreen"
-- sw.js          : Service worker voor caching en offline schil
+- sw.js          : Service worker (v2)
 - icon-192.png   : 192x192 PWA icoon
 - icon-512.png   : 512x512 PWA icoon
 
 Gebruik:
 1. Pak de bestanden uit en upload ze naar je host (bijv. GitHub Pages).
-2. Pas in index.html de array APPS aan met de namen, iconen en URL's van je 7 PWA's.
-3. Open de site op je Android telefoon of tablet en kies "Toevoegen aan startscherm" / "App installeren".
+2. Open het OS op je telefoon of tablet en kies "App installeren" / "Toevoegen aan startscherm".
+3. Tik rechtsboven in het OS op "⚙️ Instellingen" om direct op je scherm de namen, iconen, kleuren en links van je 7 PWA's in te vullen en op te slaan.
