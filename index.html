@@ -19,6 +19,7 @@
       --accent: #38bdf8;
       --danger: #ef4444;
       --success: #22c55e;
+      --warning: #f59e0b;
       --bar-height: 54px;
     }
 
@@ -56,12 +57,43 @@
       border-bottom: 1px solid #334155;
       margin-bottom: 22px;
       gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .os-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .os-title {
       font-size: 1.5rem;
       font-weight: 700;
       letter-spacing: 0.5px;
+    }
+
+    .sync-badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: var(--muted);
+      border: 1px solid #334155;
+    }
+
+    .sync-badge.ok {
+      color: #86efac;
+      border-color: #22c55e66;
+    }
+
+    .sync-badge.busy {
+      color: #7dd3fc;
+      border-color: #38bdf866;
+    }
+
+    .sync-badge.err {
+      color: #fca5a5;
+      border-color: #ef444466;
     }
 
     .os-date {
@@ -73,7 +105,8 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .os-clock {
@@ -81,25 +114,32 @@
       font-weight: 700;
       color: var(--accent);
       text-align: right;
+      margin-right: 4px;
     }
 
-    .settings-trigger {
+    .header-btn {
       background: var(--surface);
       color: var(--text);
       border: 1px solid #334155;
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 6px;
+      user-select: none;
     }
 
-    .settings-trigger:active {
+    .header-btn:active {
       background: var(--surface-hover);
       transform: scale(0.97);
+    }
+
+    .header-btn.lock-btn {
+      border-color: #f59e0b66;
+      color: #fcd34d;
     }
 
     /* Tegelgrid */
@@ -195,7 +235,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 12px;
-      gap: 10px;
+      gap: 8px;
     }
 
     .bar-btn {
@@ -203,13 +243,14 @@
       color: var(--text);
       border: none;
       border-radius: 10px;
-      padding: 9px 16px;
+      padding: 9px 14px;
       font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 6px;
+      user-select: none;
     }
 
     .bar-btn:active {
@@ -221,6 +262,12 @@
       color: #020617;
     }
 
+    .bar-btn.lock {
+      background: #451a03;
+      color: #fcd34d;
+      border: 1px solid #f59e0b55;
+    }
+
     #active-app-label {
       font-size: 0.95rem;
       font-weight: 600;
@@ -228,6 +275,113 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    /* Vergrendelscherm (Pincode) */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(2, 6, 23, 0.98);
+      backdrop-filter: blur(10px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      padding: 20px;
+      user-select: none;
+    }
+
+    #lock-screen.active {
+      display: flex;
+    }
+
+    .lock-box {
+      width: 100%;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .lock-icon {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+    }
+
+    .lock-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .lock-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      min-height: 20px;
+    }
+
+    .lock-sub.error {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .pin-dots {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 26px;
+      justify-content: center;
+    }
+
+    .pin-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      background: transparent;
+      transition: background 0.12s ease, transform 0.12s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+    }
+
+    .key-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      height: 64px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.1s ease, transform 0.08s ease;
+    }
+
+    .key-btn:active {
+      background: var(--accent);
+      color: #020617;
+      transform: scale(0.95);
+    }
+
+    .key-btn.action {
+      font-size: 1.1rem;
+      color: var(--muted);
     }
 
     /* Instellingen Scherm */
@@ -279,7 +433,38 @@
       border: 1px solid #334155;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .cloud-box {
+      background: #0c192c;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid #38bdf866;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .hint-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .toggle-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent);
     }
 
     .app-config-card {
@@ -321,7 +506,8 @@
     }
 
     input[type="text"],
-    input[type="url"] {
+    input[type="url"],
+    input[type="tel"] {
       width: 100%;
       background: #0f172a;
       border: 1px solid #475569;
@@ -333,7 +519,8 @@
     }
 
     input[type="text"]:focus,
-    input[type="url"]:focus {
+    input[type="url"]:focus,
+    input[type="tel"]:focus {
       border-color: var(--accent);
     }
 
@@ -381,12 +568,17 @@
 
     .btn-small {
       background: #0f172a;
-      color: var(--muted);
+      color: var(--text);
       border: 1px solid #475569;
       border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 0.8rem;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
+    }
+
+    .btn-small:active {
+      background: var(--surface-hover);
     }
 
     .backup-bar {
@@ -398,16 +590,46 @@
 </head>
 <body>
 
+  <!-- Vergrendelscherm (Pincode) -->
+  <div id="lock-screen">
+    <div class="lock-box">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title" id="lock-os-title">L. Wagt OS</div>
+      <div class="lock-sub" id="lock-message">Voer je pincode in</div>
+      <div class="pin-dots" id="pin-dots"></div>
+      <div class="keypad">
+        <button class="key-btn" onclick="pressDigit('1')">1</button>
+        <button class="key-btn" onclick="pressDigit('2')">2</button>
+        <button class="key-btn" onclick="pressDigit('3')">3</button>
+        <button class="key-btn" onclick="pressDigit('4')">4</button>
+        <button class="key-btn" onclick="pressDigit('5')">5</button>
+        <button class="key-btn" onclick="pressDigit('6')">6</button>
+        <button class="key-btn" onclick="pressDigit('7')">7</button>
+        <button class="key-btn" onclick="pressDigit('8')">8</button>
+        <button class="key-btn" onclick="pressDigit('9')">9</button>
+        <button class="key-btn action" onclick="clearPin()">Wis</button>
+        <button class="key-btn" onclick="pressDigit('0')">0</button>
+        <button class="key-btn action" onclick="backspacePin()">⌫</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Startscherm -->
   <div id="desktop">
     <header>
       <div>
-        <div class="os-title" id="os-title-display">L. Wagt OS</div>
+        <div class="os-title-row">
+          <div class="os-title" id="os-title-display">L. Wagt OS</div>
+          <span class="sync-badge" id="sync-status">Lokaal</span>
+        </div>
         <div class="os-date" id="date-display">Laden...</div>
       </div>
       <div class="header-right">
         <div class="os-clock" id="clock-display">00:00</div>
-        <button class="settings-trigger" onclick="openSettings()">⚙️ Instellingen</button>
+        <button class="header-btn" id="sync-now-btn" onclick="syncFromSheet(true)" style="display:none;" title="Ophalen uit Google Sheet">☁️ Sync</button>
+        <button class="header-btn" id="fullscreen-btn" onclick="toggleFullscreen()" title="Volledig scherm">⛶ Volledig</button>
+        <button class="header-btn lock-btn" onclick="lockOS()" title="Vergrendel OS">🔒 Op slot</button>
+        <button class="header-btn" onclick="openSettings()">⚙️ Instellingen</button>
       </div>
     </header>
 
@@ -420,7 +642,9 @@
     <div id="taskbar">
       <button class="bar-btn home" onclick="closeApp()">⊞ Start</button>
       <span id="active-app-label">App naam</span>
-      <div style="display:flex; gap:8px;">
+      <div style="display:flex; gap:6px;">
+        <button class="bar-btn" onclick="toggleFullscreen()" title="Volledig beeld">⛶</button>
+        <button class="bar-btn lock" onclick="lockOS()" title="Op slot">🔒</button>
         <button class="bar-btn" onclick="reloadApp()" title="Verversen">↻</button>
         <button class="bar-btn" onclick="openExternal()" title="Open in browser">↗</button>
       </div>
@@ -435,9 +659,37 @@
     </div>
 
     <div class="settings-body" id="settings-body">
+      <div class="cloud-box">
+        <div class="card-top"><span>☁️ Google Sheet Synchronisatie (meerdere apparaten)</span></div>
+        <p class="hint-text">
+          Plak hier de <strong>Web-app URL</strong> van je Google Apps Script (<code>https://script.google.com/macros/s/.../exec</code>).
+          Zodra je opslaat, worden je tegels en instellingen in je Google Sheet bewaard én automatisch op je andere telefoons/tablets geladen.
+        </p>
+        <div>
+          <label for="sheet-url-input">Google Apps Script Web-app URL</label>
+          <input type="url" id="sheet-url-input" placeholder="https://script.google.com/macros/s/.../exec">
+        </div>
+        <div class="backup-bar">
+          <button class="btn-small" onclick="pullFromSheetInSettings()">⬇️ Nu ophalen uit Google Sheet</button>
+          <button class="btn-small" onclick="pushToSheetInSettings()">⬆️ Nu opslaan naar Google Sheet</button>
+        </div>
+      </div>
+
       <div class="os-name-box">
         <label for="os-name-input">Naam van je Web-OS</label>
         <input type="text" id="os-name-input" placeholder="L. Wagt OS">
+      </div>
+
+      <div class="os-name-box">
+        <div class="card-top"><span>🔒 Beveiliging & Pincode</span></div>
+        <label class="toggle-label">
+          <input type="checkbox" id="pin-enabled-input">
+          Pincode vergrendeling inschakelen (ook bij opstarten)
+        </label>
+        <div>
+          <label for="pin-code-input">Pincode (4 cijfers)</label>
+          <input type="tel" id="pin-code-input" maxlength="6" inputmode="numeric" pattern="[0-9]*" placeholder="Bijv. 1234">
+        </div>
       </div>
 
       <div id="apps-form-list" style="display:flex; flex-direction:column; gap:14px;"></div>
@@ -453,15 +705,19 @@
 
     <div class="settings-footer">
       <button class="btn-cancel" onclick="closeSettings()">Annuleren</button>
-      <button class="btn-save" onclick="saveSettings()">💾 Opslaan</button>
+      <button class="btn-save" id="save-settings-btn" onclick="saveSettings()">💾 Opslaan</button>
     </div>
   </div>
 
   <script>
+    // Behoudt exact dezelfde opslagsleutel als v2 & v3 zodat bestaande instellingen behouden blijven
     const STORAGE_KEY = "wagt_os_config_v2";
+    const SHEET_URL_KEY = "wagt_os_sheet_url_v1";
 
     const DEFAULT_CONFIG = {
       osName: "L. Wagt OS",
+      pinEnabled: false,
+      pinCode: "1234",
       apps: [
         { name: "PWA 1", sub: "Tik op Instellingen om in te vullen", icon: "💧", color: "#0284c7", url: "" },
         { name: "PWA 2", sub: "Tik op Instellingen om in te vullen", icon: "🚗", color: "#16a34a", url: "" },
@@ -474,8 +730,10 @@
     };
 
     let config = loadConfig();
+    let sheetUrl = localStorage.getItem(SHEET_URL_KEY) || "";
     let draftApps = [];
     let currentUrl = "";
+    let enteredPin = "";
 
     function loadConfig() {
       try {
@@ -483,13 +741,186 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.apps)) {
-            return parsed;
+            return {
+              osName: parsed.osName || "L. Wagt OS",
+              pinEnabled: Boolean(parsed.pinEnabled),
+              pinCode: parsed.pinCode || "1234",
+              apps: parsed.apps
+            };
           }
         }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
     }
 
+    function setSyncStatus(text, stateClass) {
+      const badge = document.getElementById("sync-status");
+      if (!badge) return;
+      badge.textContent = text;
+      badge.className = "sync-badge" + (stateClass ? " " + stateClass : "");
+    }
+
+    /* Google Sheet Synchronisatie */
+    async function syncFromSheet(showAlert) {
+      if (!sheetUrl) {
+        setSyncStatus("Lokaal", "");
+        document.getElementById("sync-now-btn").style.display = "none";
+        return false;
+      }
+      document.getElementById("sync-now-btn").style.display = "flex";
+      setSyncStatus("☁️ Laden...", "busy");
+
+      try {
+        const sep = sheetUrl.includes("?") ? "&" : "?";
+        const res = await fetch(sheetUrl + sep + "t=" + Date.now(), {
+          method: "GET",
+          redirect: "follow"
+        });
+        const data = await res.json();
+        if (data && Array.isArray(data.apps)) {
+          config = {
+            osName: data.osName || "L. Wagt OS",
+            pinEnabled: Boolean(data.pinEnabled),
+            pinCode: String(data.pinCode || "1234"),
+            apps: data.apps
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+          renderDesktop();
+          setSyncStatus("☁️ Gesynchroniseerd", "ok");
+          if (showAlert) alert("Instellingen opgehaald uit Google Sheet!");
+          return true;
+        } else {
+          setSyncStatus("☁️ Fout in data", "err");
+          if (showAlert) alert("De Google Sheet gaf geen geldige instellingen terug.");
+          return false;
+        }
+      } catch (err) {
+        setSyncStatus("☁️ Offline / Fout", "err");
+        if (showAlert) alert("Kon geen verbinding maken met de Google Sheet. Controleer je internet of de Web-app URL.");
+        return false;
+      }
+    }
+
+    async function pushToSheet(targetUrl, payloadData) {
+      if (!targetUrl) return false;
+      setSyncStatus("☁️ Opslaan...", "busy");
+      try {
+        const res = await fetch(targetUrl, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payloadData)
+        });
+        const result = await res.json();
+        if (result && result.ok) {
+          setSyncStatus("☁️ Gesynchroniseerd", "ok");
+          return true;
+        } else {
+          setSyncStatus("☁️ Opslaan mislukt", "err");
+          return false;
+        }
+      } catch (err) {
+        setSyncStatus("☁️ Offline / Fout", "err");
+        return false;
+      }
+    }
+
+    /* Volledig scherm (Fullscreen API) */
+    function toggleFullscreen() {
+      const docEl = document.documentElement;
+      const isFull = document.fullscreenElement || document.webkitFullscreenElement;
+      if (!isFull) {
+        if (docEl.requestFullscreen) {
+          docEl.requestFullscreen().catch(() => {});
+        } else if (docEl.webkitRequestFullscreen) {
+          docEl.webkitRequestFullscreen();
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      }
+    }
+
+    function updateFullscreenButton() {
+      const btn = document.getElementById("fullscreen-btn");
+      if (!btn) return;
+      const isFull = document.fullscreenElement || document.webkitFullscreenElement;
+      btn.textContent = isFull ? "🗗 Normaal" : "⛶ Volledig";
+    }
+
+    document.addEventListener("fullscreenchange", updateFullscreenButton);
+    document.addEventListener("webkitfullscreenchange", updateFullscreenButton);
+
+    /* Pincode & Op Slot Logica */
+    function lockOS() {
+      if (!config.pinCode || config.pinCode.trim() === "") {
+        alert("Stel eerst een pincode in via ⚙️ Instellingen.");
+        openSettings();
+        return;
+      }
+      if (!config.pinEnabled) {
+        config.pinEnabled = true;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      }
+      enteredPin = "";
+      document.getElementById("lock-os-title").textContent = config.osName || "L. Wagt OS";
+      const msg = document.getElementById("lock-message");
+      msg.textContent = "Voer je pincode in";
+      msg.classList.remove("error");
+      renderPinDots();
+      document.getElementById("lock-screen").classList.add("active");
+    }
+
+    function renderPinDots() {
+      const targetLen = (config.pinCode || "1234").length;
+      const dotsEl = document.getElementById("pin-dots");
+      dotsEl.innerHTML = "";
+      for (let i = 0; i < targetLen; i++) {
+        const dot = document.createElement("div");
+        dot.className = "pin-dot" + (i < enteredPin.length ? " filled" : "");
+        dotsEl.appendChild(dot);
+      }
+    }
+
+    function pressDigit(digit) {
+      const targetCode = String(config.pinCode || "1234");
+      if (enteredPin.length >= targetCode.length) return;
+      enteredPin += digit;
+      renderPinDots();
+
+      if (enteredPin.length === targetCode.length) {
+        setTimeout(() => {
+          if (enteredPin === targetCode) {
+            document.getElementById("lock-screen").classList.remove("active");
+            enteredPin = "";
+          } else {
+            const msg = document.getElementById("lock-message");
+            msg.textContent = "Onjuiste pincode, probeer opnieuw";
+            msg.classList.add("error");
+            enteredPin = "";
+            renderPinDots();
+          }
+        }, 120);
+      }
+    }
+
+    function clearPin() {
+      enteredPin = "";
+      const msg = document.getElementById("lock-message");
+      msg.textContent = "Voer je pincode in";
+      msg.classList.remove("error");
+      renderPinDots();
+    }
+
+    function backspacePin() {
+      enteredPin = enteredPin.slice(0, -1);
+      renderPinDots();
+    }
+
+    /* Bureaublad & Tegels */
     function renderDesktop() {
       document.getElementById("os-title-display").textContent = config.osName || "L. Wagt OS";
       document.title = config.osName || "L. Wagt OS";
@@ -549,7 +980,10 @@
 
     /* Instellingen Logica */
     function openSettings() {
+      document.getElementById("sheet-url-input").value = sheetUrl;
       document.getElementById("os-name-input").value = config.osName || "L. Wagt OS";
+      document.getElementById("pin-enabled-input").checked = Boolean(config.pinEnabled);
+      document.getElementById("pin-code-input").value = config.pinCode || "1234";
       draftApps = JSON.parse(JSON.stringify(config.apps));
       renderSettingsForm();
       document.getElementById("settings-modal").classList.add("active");
@@ -557,6 +991,48 @@
 
     function closeSettings() {
       document.getElementById("settings-modal").classList.remove("active");
+    }
+
+    async function pullFromSheetInSettings() {
+      const urlVal = document.getElementById("sheet-url-input").value.trim();
+      if (!urlVal) {
+        alert("Plak eerst de Google Apps Script Web-app URL in het vak hierboven.");
+        return;
+      }
+      sheetUrl = urlVal;
+      localStorage.setItem(SHEET_URL_KEY, sheetUrl);
+      const ok = await syncFromSheet(false);
+      if (ok) {
+        document.getElementById("os-name-input").value = config.osName;
+        document.getElementById("pin-enabled-input").checked = config.pinEnabled;
+        document.getElementById("pin-code-input").value = config.pinCode;
+        draftApps = JSON.parse(JSON.stringify(config.apps));
+        renderSettingsForm();
+        alert("Gegevens uit Google Sheet ingeladen!");
+      } else {
+        alert("Kon gegevens niet ophalen uit de Google Sheet. Controleer de URL en rechten (Iedereen).");
+      }
+    }
+
+    async function pushToSheetInSettings() {
+      const urlVal = document.getElementById("sheet-url-input").value.trim();
+      if (!urlVal) {
+        alert("Plak eerst de Google Apps Script Web-app URL in het vak hierboven.");
+        return;
+      }
+      const built = buildConfigFromForm();
+      if (!built) return;
+      sheetUrl = urlVal;
+      localStorage.setItem(SHEET_URL_KEY, sheetUrl);
+      config = built;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+      renderDesktop();
+      const ok = await pushToSheet(sheetUrl, config);
+      if (ok) {
+        alert("Instellingen zijn opgeslagen in je Google Sheet!");
+      } else {
+        alert("Lokaal opgeslagen, maar verzenden naar Google Sheet mislukte.");
+      }
     }
 
     function renderSettingsForm() {
@@ -612,10 +1088,18 @@
       renderSettingsForm();
     }
 
-    function saveSettings() {
+    function buildConfigFromForm() {
       const newOsName = document.getElementById("os-name-input").value.trim() || "L. Wagt OS";
-      config = {
+      const pinEnabled = document.getElementById("pin-enabled-input").checked;
+      const rawPin = document.getElementById("pin-code-input").value.replace(/\D/g, "");
+      if (pinEnabled && rawPin.length < 4) {
+        alert("Vul een pincode van minimaal 4 cijfers in.");
+        return null;
+      }
+      return {
         osName: newOsName,
+        pinEnabled: pinEnabled,
+        pinCode: rawPin || "1234",
         apps: draftApps.map((a, i) => ({
           name: (a.name || "").trim() || ("PWA " + (i + 1)),
           sub: (a.sub || "").trim(),
@@ -624,8 +1108,37 @@
           url: (a.url || "").trim()
         }))
       };
+    }
+
+    async function saveSettings() {
+      const built = buildConfigFromForm();
+      if (!built) return;
+
+      const btn = document.getElementById("save-settings-btn");
+      btn.textContent = "⏳ Bezig met opslaan...";
+      btn.disabled = true;
+
+      sheetUrl = document.getElementById("sheet-url-input").value.trim();
+      if (sheetUrl) {
+        localStorage.setItem(SHEET_URL_KEY, sheetUrl);
+      } else {
+        localStorage.removeItem(SHEET_URL_KEY);
+      }
+
+      config = built;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
       renderDesktop();
+
+      if (sheetUrl) {
+        document.getElementById("sync-now-btn").style.display = "flex";
+        await pushToSheet(sheetUrl, config);
+      } else {
+        document.getElementById("sync-now-btn").style.display = "none";
+        setSyncStatus("Lokaal", "");
+      }
+
+      btn.textContent = "💾 Opslaan";
+      btn.disabled = false;
       closeSettings();
     }
 
@@ -648,9 +1161,16 @@
       try {
         const parsed = JSON.parse(pasted);
         if (parsed && Array.isArray(parsed.apps)) {
-          config = parsed;
+          config = {
+            osName: parsed.osName || "L. Wagt OS",
+            pinEnabled: Boolean(parsed.pinEnabled),
+            pinCode: parsed.pinCode || "1234",
+            apps: parsed.apps
+          };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
-          document.getElementById("os-name-input").value = config.osName || "L. Wagt OS";
+          document.getElementById("os-name-input").value = config.osName;
+          document.getElementById("pin-enabled-input").checked = config.pinEnabled;
+          document.getElementById("pin-code-input").value = config.pinCode;
           draftApps = JSON.parse(JSON.stringify(config.apps));
           renderSettingsForm();
           renderDesktop();
@@ -686,8 +1206,14 @@
     updateClock();
     setInterval(updateClock, 10000);
 
-    // Eerste weergave
+    // Eerste weergave + opstart-synchronisatie met Google Sheet
     renderDesktop();
+    if (config.pinEnabled) {
+      lockOS();
+    }
+    if (sheetUrl) {
+      syncFromSheet(false);
+    }
 
     // Service Worker registreren
     if ("serviceWorker" in navigator) {
